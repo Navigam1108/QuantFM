@@ -12,7 +12,7 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "QuantLab contributors" }]
 dependencies = [
   "numpy>=2.2,<3",
-  "polars>=1.30,<2",
+  "polars>=1.42.1,<2",
   "pydantic>=2.10,<3",
   "PyYAML>=6.0,<7",
   "scikit-learn>=1.6,<2",
