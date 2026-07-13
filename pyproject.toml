@@ -13,7 +13,7 @@ authors = [{ name = "QuantLab contributors" }]
 dependencies = [
   "numpy>=2.2,<3",
   "polars>=1.30,<2",
-  "pydantic>=2.10,<3",
+  "pydantic>=2.13.4,<3",
   "PyYAML>=6.0,<7",
   "scikit-learn>=1.6,<2",
   "scipy>=1.15,<2",
