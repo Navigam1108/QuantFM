@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantlab"
+version = "0.1.0"
+description = "Reproducible research platform for tabular foundation-model alpha discovery."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "QuantLab contributors" }]
+dependencies = [
+  "numpy>=2.2,<3",
+  "polars>=1.30,<2",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "scikit-learn>=1.6,<2",
+  "scipy>=1.15,<2",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+tabfm = ["pandas>=2.2,<3", "tabfm[pytorch]"]
+gbdt = ["lightgbm>=4.6,<5", "catboost>=1.2,<2", "xgboost>=3.0,<4"]
+dev = ["pytest>=8.3,<9", "ruff>=0.11,<1"]
+
+[project.scripts]
+quantlab = "quantlab.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Typer declares CLI options through defaults; the formatter cannot reasonably
+# split long descriptive strings without making the command API less readable.
+ignore = ["B008", "E501"]

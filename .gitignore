@@ -1,0 +1,26 @@
+# Environments and Python build/test artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Large, provider-licensed, or generated research artifacts
+data/raw/
+data/processed/
+data/cache/
+runs/
+mlruns/
+artifacts/
+
+# Model caches and local secrets
+.cache/
+.env
+.env.*
+*.safetensors
+*.pt
+*.pth
+

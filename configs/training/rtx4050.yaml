@@ -1,0 +1,42 @@
+# Local RTX 4050 Laptop GPU (observed: about 6 GiB VRAM) profile.
+# This is a template: replace dataset.manifest and feature_set before training.
+run:
+  name_prefix: local-rtx4050
+  seed: 20260714
+
+dataset:
+  manifest: data/processed/REPLACE_WITH_DATASET_MANIFEST.json
+  feature_set: core_v1
+  task: regression
+  target: forward_open_to_open_return_1d
+
+walk_forward:
+  train_sessions: 756
+  validation_sessions: 126
+  test_sessions: 126
+  step_sessions: 126
+  expanding: true
+  embargo_sessions: 1
+  locked_holdout: true
+
+model:
+  default: tabfm
+  params: {}
+  tabfm:
+    # TabFM uses rows as inference context; this is not gradient-training batch size.
+    context_max_rows: 1024
+    inference_batch_rows: 256
+  tree_models:
+    max_parallel_trials: 1
+
+compute:
+  device: cuda:0
+  precision: fp16
+  strategy: single_gpu
+  dataloader_workers: 2
+  gradient_accumulation_steps: 1
+  fail_on_cuda_oom: true
+
+artifacts:
+  output_root: runs
+  mlflow_experiment: quantlab-local

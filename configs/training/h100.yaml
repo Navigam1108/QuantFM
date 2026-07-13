@@ -1,0 +1,42 @@
+# H100 profile. Works for a 40 GiB+ H100; tune after measuring actual context
+# memory use on the selected feature set. Replace all REPLACE_* values first.
+run:
+  name_prefix: h100
+  seed: 20260714
+
+dataset:
+  manifest: data/processed/REPLACE_WITH_DATASET_MANIFEST.json
+  feature_set: core_v1
+  task: regression
+  target: forward_open_to_open_return_1d
+
+walk_forward:
+  train_sessions: 756
+  validation_sessions: 126
+  test_sessions: 126
+  step_sessions: 126
+  expanding: true
+  embargo_sessions: 1
+  locked_holdout: true
+
+model:
+  default: tabfm
+  params: {}
+  tabfm:
+    # Start conservatively; context memory grows with historical rows.
+    context_max_rows: 16384
+    inference_batch_rows: 2048
+  tree_models:
+    max_parallel_trials: 4
+
+compute:
+  device: cuda
+  precision: bf16
+  strategy: single_gpu
+  dataloader_workers: 8
+  gradient_accumulation_steps: 1
+  fail_on_cuda_oom: true
+
+artifacts:
+  output_root: runs
+  mlflow_experiment: quantlab-h100
